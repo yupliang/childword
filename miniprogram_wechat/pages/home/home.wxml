@@ -8,7 +8,7 @@
   <view class="list">
     <block wx:for="{{categories}}" wx:key="id">
       <view class="card {{item.complete ? 'done' : ''}}" data-id="{{item.id}}" bindtap="onOpen">
-        <view class="icon {{item.id}}"></view>
+        <image class="icon" src="{{item.icon}}" mode="aspectFit" />
         <view class="copy">
           <text class="name">{{item.title}}</text>
           <text class="desc">{{item.complete ? item.doneHint : '点图学单词'}}</text>

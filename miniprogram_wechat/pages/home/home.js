@@ -30,6 +30,7 @@ Page({
         id: cat.id,
         title: cat.title,
         doneHint: cat.doneHint,
+        icon: `/assets/icons/${cat.id}.png`,
         done: progress.done,
         total: progress.total,
         complete: progress.complete,
