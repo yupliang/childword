@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="head">
+    <text class="title">{{title}}</text>
+    <text class="progress">{{done}} / {{total}}</text>
+  </view>
+  <view class="tip">点图听单词</view>
+
+  <view class="grid">
+    <block wx:for="{{tiles}}" wx:key="id">
+      <view
+        class="tile {{item.learned ? 'learned' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapWord"
+      >
+        <image class="img" src="{{item.src}}" mode="aspectFit" />
+        <text class="en">{{item.en}}</text>
+        <text wx:if="{{item.learned}}" class="check">✓</text>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{complete}}" class="done-banner">{{doneHint}}</view>
+
+  <word-card
+    word="{{activeWord}}"
+    image-src="{{activeSrc}}"
+    learned-on="{{learnedOn}}"
+    bind:togglelearn="onToggleLearn"
+    bind:close="onCloseCard"
+  />
+</view>

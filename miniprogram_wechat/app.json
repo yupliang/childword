@@ -31,6 +31,14 @@
     {
       "root": "packageTransport",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageClothes",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageWeather",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

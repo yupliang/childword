@@ -10,6 +10,8 @@ const ROUTES = {
   family: "/packageFamily/pages/scene/scene",
   jobs: "/packageJobs/pages/scene/scene",
   transport: "/packageTransport/pages/scene/scene",
+  clothes: "/packageClothes/pages/scene/scene",
+  weather: "/packageWeather/pages/scene/scene",
 };
 
 Page({

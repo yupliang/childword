@@ -1,0 +1,85 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e8f7f3 0%, #fff6e8 100%);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1c2a33;
+}
+
+.progress {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #145a50;
+  background: #d8f0eb;
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+}
+
+.tip {
+  margin: 16rpx 0 28rpx;
+  color: #5a6b74;
+  font-size: 28rpx;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20rpx;
+}
+
+.tile {
+  position: relative;
+  background: rgba(255, 250, 243, 0.95);
+  border-radius: 28rpx;
+  padding: 16rpx 12rpx 20rpx;
+  box-shadow: 0 12rpx 28rpx rgba(28, 42, 51, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tile.learned {
+  outline: 6rpx solid #1f7a6c;
+}
+
+.img {
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.en {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1c2a33;
+}
+
+.check {
+  position: absolute;
+  top: 10rpx;
+  right: 14rpx;
+  color: #1f7a6c;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.done-banner {
+  margin-top: 28rpx;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #e5f8f3;
+  color: #145a50;
+  font-weight: 700;
+}

@@ -112,6 +112,34 @@ const categories = [
       { id: "ship", en: "ship", zh: "船" },
     ],
   },
+  {
+    id: "clothes",
+    title: "衣服",
+    doneHint: "都学会了",
+    packageRoot: "packageClothes",
+    words: [
+      { id: "shirt", en: "shirt", zh: "衬衫" },
+      { id: "pants", en: "pants", zh: "裤子" },
+      { id: "dress", en: "dress", zh: "裙子" },
+      { id: "hat", en: "hat", zh: "帽子" },
+      { id: "shoes", en: "shoes", zh: "鞋子" },
+      { id: "socks", en: "socks", zh: "袜子" },
+    ],
+  },
+  {
+    id: "weather",
+    title: "天气",
+    doneHint: "都学会了",
+    packageRoot: "packageWeather",
+    words: [
+      { id: "sun", en: "sun", zh: "太阳" },
+      { id: "rain", en: "rain", zh: "雨" },
+      { id: "cloud", en: "cloud", zh: "云" },
+      { id: "snow", en: "snow", zh: "雪" },
+      { id: "wind", en: "wind", zh: "风" },
+      { id: "rainbow", en: "rainbow", zh: "彩虹" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
