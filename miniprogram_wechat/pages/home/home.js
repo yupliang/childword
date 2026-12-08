@@ -8,6 +8,8 @@ const ROUTES = {
   animals: "/packageAnimals/pages/scene/scene",
   food: "/packageFood/pages/scene/scene",
   family: "/packageFamily/pages/scene/scene",
+  jobs: "/packageJobs/pages/scene/scene",
+  transport: "/packageTransport/pages/scene/scene",
 };
 
 Page({

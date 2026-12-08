@@ -23,6 +23,14 @@
     {
       "root": "packageFamily",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageJobs",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageTransport",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

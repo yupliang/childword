@@ -84,6 +84,34 @@ const categories = [
       { id: "grandma", en: "grandma", zh: "奶奶" },
     ],
   },
+  {
+    id: "jobs",
+    title: "职业",
+    doneHint: "都学会了",
+    packageRoot: "packageJobs",
+    words: [
+      { id: "doctor", en: "doctor", zh: "医生" },
+      { id: "teacher", en: "teacher", zh: "老师" },
+      { id: "police", en: "police", zh: "警察" },
+      { id: "firefighter", en: "firefighter", zh: "消防员" },
+      { id: "chef", en: "chef", zh: "厨师" },
+      { id: "driver", en: "driver", zh: "司机" },
+    ],
+  },
+  {
+    id: "transport",
+    title: "交通",
+    doneHint: "都学会了",
+    packageRoot: "packageTransport",
+    words: [
+      { id: "car", en: "car", zh: "小汽车" },
+      { id: "bus", en: "bus", zh: "公交车" },
+      { id: "train", en: "train", zh: "火车" },
+      { id: "plane", en: "plane", zh: "飞机" },
+      { id: "bike", en: "bike", zh: "自行车" },
+      { id: "ship", en: "ship", zh: "船" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
