@@ -1,0 +1,43 @@
+const { categories } = require("../../utils/data.js");
+const storage = require("../../utils/storage.js");
+
+const ROUTES = {
+  body: "/packageBody/pages/scene/scene",
+  classroom: "/packageClassroom/pages/scene/scene",
+  colors: "/pages/colors/colors",
+  animals: "/packageAnimals/pages/scene/scene",
+  food: "/packageFood/pages/scene/scene",
+  family: "/packageFamily/pages/scene/scene",
+};
+
+Page({
+  data: {
+    categories: [],
+  },
+
+  onShow() {
+    this.refresh();
+  },
+
+  refresh() {
+    const list = categories.map((cat) => {
+      const progress = storage.progressFor(cat.words);
+      return {
+        id: cat.id,
+        title: cat.title,
+        doneHint: cat.doneHint,
+        done: progress.done,
+        total: progress.total,
+        complete: progress.complete,
+      };
+    });
+    this.setData({ categories: list });
+  },
+
+  onOpen(e) {
+    const id = e.currentTarget.dataset.id;
+    const url = ROUTES[id];
+    if (!url) return;
+    wx.navigateTo({ url });
+  },
+});

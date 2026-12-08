@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="head">
+    <text class="title">{{title}}</text>
+    <text class="progress">{{done}} / {{total}}</text>
+  </view>
+  <view class="tip">点图听单词</view>
+
+  <view class="grid">
+    <block wx:for="{{tiles}}" wx:key="id">
+      <view
+        class="tile {{item.learned ? 'learned' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapWord"
+      >
+        <image class="img" src="{{item.src}}" mode="aspectFit" />
+        <text class="en">{{item.en}}</text>
+        <text wx:if="{{item.learned}}" class="check">✓</text>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{complete}}" class="done-banner">{{doneHint}}</view>
+
+  <view wx:if="{{activeWord}}" class="mask" bindtap="onCloseCard">
+    <view class="card" catchtap="noop">
+      <image class="preview" src="{{activeSrc}}" mode="aspectFit" />
+      <text class="word-en">{{activeWord.en}}</text>
+      <text class="word-zh">{{activeWord.zh}}</text>
+      <view class="actions">
+        <button class="btn ghost" bindtap="onReplay">再听一遍</button>
+        <button class="btn primary" bindtap="onToggleLearn">
+          {{learnedOn ? '取消学过' : '学过了'}}
+        </button>
+      </view>
+      <button class="btn close" bindtap="onCloseCard">关闭</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="brand">
+    <text class="title">指一指</text>
+    <text class="subtitle">看图学英语单词</text>
+  </view>
+  <view class="tip">点图听单词，孩子说对后点学过了</view>
+
+  <view class="list">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="card {{item.complete ? 'done' : ''}}" data-id="{{item.id}}" bindtap="onOpen">
+        <view class="icon {{item.id}}"></view>
+        <view class="copy">
+          <text class="name">{{item.title}}</text>
+          <text class="desc">{{item.complete ? item.doneHint : '点图学单词'}}</text>
+        </view>
+        <view class="progress">{{item.done}} / {{item.total}}</view>
+      </view>
+    </block>
+  </view>
+</view>

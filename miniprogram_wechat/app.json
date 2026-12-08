@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/colors/colors"
+  ],
+  "subPackages": [
+    {
+      "root": "packageBody",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageClassroom",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageAnimals",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageFood",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageFamily",
+      "pages": ["pages/scene/scene"]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "指一指",
+    "navigationBarBackgroundColor": "#e8f7f3",
+    "backgroundColor": "#fff6e8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
