@@ -1,6 +1,7 @@
 const { categoryById } = require("./data.js");
 const storage = require("./storage.js");
 const audio = require("./audio.js");
+const speak = require("./speak.js");
 
 function createScenePage(categoryId, assetBase) {
   return {
@@ -34,10 +35,12 @@ function createScenePage(categoryId, assetBase) {
     },
 
     onUnload() {
+      speak.stopSpeak(true);
       audio.stopAudio();
     },
 
     onHide() {
+      speak.stopSpeak(true);
       audio.stopAudio();
     },
 
@@ -64,17 +67,13 @@ function createScenePage(categoryId, assetBase) {
       const id = e.currentTarget.dataset.id;
       const word = this.data.words.find((w) => w.id === id);
       if (!word) return;
+      speak.stopSpeak(true);
       this.setData({
         activeWord: word,
         activeSrc: `${assetBase}/${id}.png`,
         learnedOn: storage.isLearned(id),
       });
       audio.playOpenWithDing(id);
-    },
-
-    onReplay() {
-      if (!this.data.activeWord) return;
-      audio.playWord(this.data.activeWord.id);
     },
 
     onToggleLearn() {
@@ -85,11 +84,10 @@ function createScenePage(categoryId, assetBase) {
     },
 
     onCloseCard() {
+      speak.stopSpeak(true);
       audio.stopAudio();
       this.setData({ activeWord: null, activeSrc: "" });
     },
-
-    noop() {},
   };
 }
 

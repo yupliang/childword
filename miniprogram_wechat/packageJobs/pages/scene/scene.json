@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "职业",
-  "usingComponents": {}
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
 }

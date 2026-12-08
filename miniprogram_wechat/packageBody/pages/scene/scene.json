@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "身体",
-  "usingComponents": {}
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
 }

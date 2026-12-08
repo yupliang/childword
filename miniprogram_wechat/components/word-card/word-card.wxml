@@ -1,0 +1,38 @@
+<view wx:if="{{word}}" class="mask" bindtap="onClose">
+  <view class="card" catchtap="noop">
+    <image
+      wx:if="{{!useColor}}"
+      class="preview"
+      src="{{imageSrc}}"
+      mode="aspectFit"
+    />
+    <view
+      wx:else
+      class="preview swatch {{word.light ? 'light' : ''}}"
+      style="background: {{word.color}};"
+    ></view>
+
+    <text class="word-en">{{word.en}}</text>
+    <text class="word-zh">{{word.zh}}</text>
+
+    <view wx:if="{{speakHint}}" class="speak-hint {{speakPhase}}">{{speakHint}}</view>
+
+    <view class="actions">
+      <button class="btn ghost" bindtap="onReplay" disabled="{{speaking}}">再听一遍</button>
+      <button
+        class="btn speak {{speaking ? 'recording' : ''}}"
+        bindtap="onSpeakTap"
+      >
+        {{speaking ? '说完了' : '跟读'}}
+      </button>
+    </view>
+
+    <view class="actions secondary">
+      <button class="btn primary" bindtap="onToggleLearn" disabled="{{speaking}}">
+        {{learnedOn ? '取消学过' : '学过了'}}
+      </button>
+    </view>
+
+    <button class="btn close" bindtap="onClose">关闭</button>
+  </view>
+</view>

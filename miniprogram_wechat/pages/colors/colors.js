@@ -1,6 +1,7 @@
 const { categoryById } = require("../../utils/data.js");
 const storage = require("../../utils/storage.js");
 const audio = require("../../utils/audio.js");
+const speak = require("../../utils/speak.js");
 
 Page({
   data: {
@@ -25,10 +26,12 @@ Page({
   },
 
   onUnload() {
+    speak.stopSpeak(true);
     audio.stopAudio();
   },
 
   onHide() {
+    speak.stopSpeak(true);
     audio.stopAudio();
   },
 
@@ -56,6 +59,7 @@ Page({
     const id = e.currentTarget.dataset.id;
     const word = this.data.words.find((w) => w.id === id);
     if (!word) return;
+    speak.stopSpeak(true);
     this.setData({
       activeWord: Object.assign({}, word, {
         light: word.id === "white" || word.id === "yellow",
@@ -63,11 +67,6 @@ Page({
       learnedOn: storage.isLearned(id),
     });
     audio.playOpenWithDing(id);
-  },
-
-  onReplay() {
-    if (!this.data.activeWord) return;
-    audio.playWord(this.data.activeWord.id);
   },
 
   onToggleLearn() {
@@ -78,9 +77,8 @@ Page({
   },
 
   onCloseCard() {
+    speak.stopSpeak(true);
     audio.stopAudio();
     this.setData({ activeWord: null });
   },
-
-  noop() {},
 });

@@ -1,0 +1,119 @@
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 42, 51, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+
+.card {
+  width: 100%;
+  background: #fffaf3;
+  border-radius: 36rpx 36rpx 0 0;
+  padding: 40rpx 32rpx 48rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.preview {
+  width: 240rpx;
+  height: 240rpx;
+  margin: 0 auto 16rpx;
+}
+
+.preview.swatch {
+  border-radius: 28rpx;
+  box-shadow: inset 0 0 0 2rpx rgba(28, 42, 51, 0.08);
+}
+
+.preview.swatch.light {
+  box-shadow: inset 0 0 0 4rpx rgba(28, 42, 51, 0.18);
+}
+
+.word-en {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #1c2a33;
+}
+
+.word-zh {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 32rpx;
+  color: #5a6b74;
+}
+
+.speak-hint {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #145a50;
+  background: #e5f8f3;
+}
+
+.speak-hint.recording {
+  color: #8a4b08;
+  background: #fff0d6;
+}
+
+.speak-hint.retry {
+  color: #5a6b74;
+  background: #eef2ff;
+}
+
+.speak-hint.ok {
+  color: #145a50;
+  background: #e5f8f3;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.actions.secondary {
+  margin-top: 16rpx;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.btn.ghost {
+  background: #eef2ff;
+  color: #2f3e4d;
+}
+
+.btn.speak {
+  background: #2f6fed;
+  color: #fff;
+}
+
+.btn.speak.recording {
+  background: #d97706;
+}
+
+.btn.primary {
+  background: #1f7a6c;
+  color: #fff;
+}
+
+.btn.close {
+  margin-top: 16rpx;
+  background: transparent;
+  color: #5a6b74;
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+}

@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "教室",
-  "usingComponents": {}
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
 }
