@@ -21,6 +21,10 @@
       "pages": ["pages/scene/scene"]
     },
     {
+      "root": "packageFruits",
+      "pages": ["pages/scene/scene"]
+    },
+    {
       "root": "packageFamily",
       "pages": ["pages/scene/scene"]
     },

@@ -7,6 +7,7 @@ const ROUTES = {
   colors: "/pages/colors/colors",
   animals: "/packageAnimals/pages/scene/scene",
   food: "/packageFood/pages/scene/scene",
+  fruits: "/packageFruits/pages/scene/scene",
   family: "/packageFamily/pages/scene/scene",
   jobs: "/packageJobs/pages/scene/scene",
   transport: "/packageTransport/pages/scene/scene",

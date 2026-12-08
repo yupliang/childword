@@ -1,5 +1,14 @@
+const { categories } = require("./data.js");
+
 let playGeneration = 0;
 let currentAudio = null;
+
+const packageRootByWordId = {};
+categories.forEach((cat) => {
+  cat.words.forEach((word) => {
+    packageRootByWordId[word.id] = cat.packageRoot || null;
+  });
+});
 
 function stopAudio() {
   playGeneration += 1;
@@ -32,6 +41,10 @@ function playSrc(src, volume, onEnded) {
 }
 
 function wordAudioPath(wordId) {
+  const packageRoot = packageRootByWordId[wordId];
+  if (packageRoot) {
+    return `/${packageRoot}/audio/${wordId}.m4a`;
+  }
   return `/audio/${wordId}.m4a`;
 }
 
@@ -53,4 +66,5 @@ module.exports = {
   stopAudio,
   playWord,
   playOpenWithDing,
+  wordAudioPath,
 };

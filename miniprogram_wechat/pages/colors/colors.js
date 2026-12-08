@@ -42,7 +42,11 @@ Page({
       en: w.en,
       zh: w.zh,
       color: w.color,
-      light: w.id === "white" || w.id === "yellow",
+      light:
+        w.id === "white" ||
+        w.id === "yellow" ||
+        w.id === "pink" ||
+        w.id === "orange_color",
       learned: learned.indexOf(w.id) !== -1,
     }));
     const done = tiles.filter((t) => t.learned).length;
@@ -62,7 +66,11 @@ Page({
     speak.stopSpeak(true);
     this.setData({
       activeWord: Object.assign({}, word, {
-        light: word.id === "white" || word.id === "yellow",
+        light:
+          word.id === "white" ||
+          word.id === "yellow" ||
+          word.id === "pink" ||
+          word.id === "orange_color",
       }),
       learnedOn: storage.isLearned(id),
     });
