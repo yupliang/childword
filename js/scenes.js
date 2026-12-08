@@ -314,60 +314,97 @@ export function renderFoodScene(learned, activeId) {
   return `
 <svg viewBox="0 0 320 480" role="img" aria-label="食物">
   <rect width="320" height="480" fill="#fff4e6"/>
-  <rect x="20" y="200" width="280" height="200" rx="18" fill="#d4a373"/>
-  <rect x="32" y="212" width="256" height="160" rx="12" fill="#e6ccb2"/>
-  <circle cx="50" cy="70" r="36" fill="#ffd6a5" opacity="0.5"/>
-  <circle cx="280" cy="100" r="28" fill="#bde0fe" opacity="0.45"/>
+  <circle cx="40" cy="48" r="34" fill="#ffd6a5" opacity="0.45"/>
+  <circle cx="290" cy="80" r="26" fill="#bde0fe" opacity="0.4"/>
+  <!-- table -->
+  <rect x="16" y="188" width="288" height="250" rx="20" fill="#c48a4a"/>
+  <rect x="28" y="200" width="264" height="214" rx="14" fill="#e8c9a0"/>
 
-  <!-- apple -->
+  <!-- apple: round red with stem + leaf -->
   <g data-word="apple" class="hotspot ${a("apple")}">
-    <circle cx="90" cy="160" r="36" fill="#e63946"/>
-    <path d="M90 130 Q96 118 104 124" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="100" cy="128" rx="10" ry="6" fill="#2a9d8f"/>
-    <circle cx="90" cy="160" r="44" fill="transparent"/>
+    <circle cx="78" cy="140" r="40" fill="#d62828"/>
+    <circle cx="62" cy="128" r="12" fill="#fff" opacity="0.22"/>
+    <path d="M78 104 L78 88" stroke="#5c4033" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="92" cy="92" rx="14" ry="8" fill="#2a9d8f" transform="rotate(-20 92 92)"/>
+    <path d="M70 118 Q78 108 86 118" fill="none" stroke="#9b2226" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="78" cy="140" r="50" fill="transparent"/>
   </g>
-  ${starAt(90, 112, learned.has("apple"))}
+  ${starAt(78, 78, learned.has("apple"))}
 
-  <!-- banana -->
+  <!-- banana: clear crescent -->
   <g data-word="banana" class="hotspot ${a("banana")}">
-    <path d="M180 130 Q230 150 236 200 Q210 170 170 155 Z" fill="#fee440"/>
-    <path d="M186 136 Q220 152 228 188" fill="none" stroke="#f4a261" stroke-width="3"/>
-    <rect x="160" y="120" width="90" height="95" fill="transparent"/>
+    <path d="M168 100
+      C190 96, 230 118, 248 168
+      C236 172, 214 158, 196 148
+      C178 138, 164 128, 160 118
+      C162 110, 164 104, 168 100 Z" fill="#f4d35e"/>
+    <path d="M172 108 C196 112, 226 136, 240 162" fill="none" stroke="#e09f3e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M164 112 C160 118, 162 124, 166 128" fill="none" stroke="#9a7200" stroke-width="4" stroke-linecap="round"/>
+    <path d="M244 164 C248 168, 250 174, 246 178" fill="none" stroke="#9a7200" stroke-width="4" stroke-linecap="round"/>
+    <rect x="152" y="88" width="110" height="100" fill="transparent"/>
   </g>
-  ${starAt(210, 118, learned.has("banana"))}
+  ${starAt(210, 84, learned.has("banana"))}
 
-  <!-- bread -->
+  <!-- bread: thick toast slice -->
   <g data-word="bread" class="hotspot ${a("bread")}">
-    <ellipse cx="100" cy="280" rx="48" ry="28" fill="#f4d35e"/>
-    <ellipse cx="100" cy="272" rx="40" ry="18" fill="#fff3b0"/>
-    <rect x="50" y="248" width="100" height="65" fill="transparent"/>
+    <path d="M48 250
+      C48 230, 58 218, 78 214
+      C98 210, 122 210, 142 214
+      C162 218, 172 230, 172 250
+      L168 318
+      C168 328, 158 336, 148 336
+      L72 336
+      C62 336, 52 328, 52 318 Z" fill="#c9842f"/>
+    <path d="M58 252
+      C58 236, 68 226, 86 224
+      C106 221, 130 221, 148 224
+      C162 226, 162 238, 162 252
+      L158 312
+      C158 320, 150 326, 142 326
+      L78 326
+      C70 326, 62 320, 62 312 Z" fill="#f6e7c1"/>
+    <circle cx="90" cy="268" r="3" fill="#d4a373"/>
+    <circle cx="118" cy="278" r="2.5" fill="#d4a373"/>
+    <circle cx="100" cy="296" r="3" fill="#d4a373"/>
+    <circle cx="130" cy="258" r="2.5" fill="#d4a373"/>
+    <rect x="40" y="208" width="142" height="136" fill="transparent"/>
   </g>
-  ${starAt(100, 240, learned.has("bread"))}
+  ${starAt(110, 200, learned.has("bread"))}
 
-  <!-- egg -->
+  <!-- egg: whole shell with highlight -->
   <g data-word="egg" class="hotspot ${a("egg")}">
-    <ellipse cx="220" cy="280" rx="28" ry="36" fill="#fffef7" stroke="#e9ecef" stroke-width="3"/>
-    <ellipse cx="220" cy="286" rx="14" ry="10" fill="#fee440"/>
-    <rect x="184" y="236" width="72" height="85" fill="transparent"/>
+    <ellipse cx="240" cy="278" rx="36" ry="48" fill="#f8f1e3"/>
+    <ellipse cx="240" cy="278" rx="36" ry="48" fill="none" stroke="#e6dcc8" stroke-width="3"/>
+    <ellipse cx="226" cy="258" rx="12" ry="18" fill="#fff" opacity="0.55"/>
+    <ellipse cx="248" cy="290" rx="8" ry="6" fill="#efe6d5"/>
+    <rect x="196" y="220" width="88" height="116" fill="transparent"/>
   </g>
-  ${starAt(220, 232, learned.has("egg"))}
+  ${starAt(240, 214, learned.has("egg"))}
 
-  <!-- milk -->
+  <!-- milk: carton, not a cup -->
   <g data-word="milk" class="hotspot ${a("milk")}">
-    <rect x="68" y="340" width="44" height="70" rx="8" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
-    <rect x="68" y="340" width="44" height="18" rx="6" fill="#4cc9f0"/>
-    <rect x="78" y="366" width="24" height="30" rx="4" fill="#e9ecef"/>
-    <rect x="56" y="328" width="68" height="92" fill="transparent"/>
+    <path d="M58 340 L58 430 L118 430 L118 340 L108 318 L68 318 Z" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M68 318 L88 332 L108 318" fill="#dee2e6" stroke="#adb5bd" stroke-width="2"/>
+    <rect x="66" y="348" width="44" height="22" rx="4" fill="#4cc9f0"/>
+    <rect x="70" y="378" width="36" height="40" rx="4" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+    <ellipse cx="88" cy="396" rx="10" ry="8" fill="#90e0ef"/>
+    <circle cx="82" cy="394" r="2" fill="#495057"/>
+    <circle cx="94" cy="394" r="2" fill="#495057"/>
+    <path d="M80 402 Q88 408 96 402" fill="none" stroke="#495057" stroke-width="2"/>
+    <rect x="48" y="308" width="80" height="132" fill="transparent"/>
   </g>
-  ${starAt(90, 322, learned.has("milk"))}
+  ${starAt(88, 300, learned.has("milk"))}
 
-  <!-- water -->
+  <!-- water: tall glass with waterline -->
   <g data-word="water" class="hotspot ${a("water")}">
-    <path d="M190 350 L205 420 L255 420 L270 350 Z" fill="#90e0ef" stroke="#48cae4" stroke-width="3"/>
-    <ellipse cx="230" cy="350" rx="40" ry="10" fill="#caf0f8" stroke="#48cae4" stroke-width="3"/>
-    <rect x="180" y="336" width="100" height="96" fill="transparent"/>
+    <path d="M188 340 L200 430 L268 430 L280 340 Z" fill="#caf0f8" opacity="0.35" stroke="#48cae4" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M198 372 L206 422 L262 422 L270 372 Z" fill="#90e0ef" opacity="0.85"/>
+    <ellipse cx="234" cy="372" rx="36" ry="8" fill="#ade8f4"/>
+    <ellipse cx="234" cy="340" rx="46" ry="10" fill="none" stroke="#48cae4" stroke-width="4"/>
+    <path d="M210 390 Q220 384 228 392" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <rect x="178" y="324" width="112" height="116" fill="transparent"/>
   </g>
-  ${starAt(230, 328, learned.has("water"))}
+  ${starAt(234, 316, learned.has("water"))}
 </svg>`;
 }
 
