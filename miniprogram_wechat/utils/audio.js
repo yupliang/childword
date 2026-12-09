@@ -1,4 +1,5 @@
 const { categories } = require("./data.js");
+const praise = require("./praise.js");
 
 // 单词发音：微信同声传译实时合成（不再打包 m4a）
 const TTS_LANG = "en_US";
@@ -166,10 +167,28 @@ function playOpenWithDing(wordId) {
   });
 }
 
-// 考试模式：只给点击反馈，不播放单词
-function playTapCue() {
+// 考试模式：只给点击反馈（叮），结束后回调，用于自动开始录音
+function playTapCue(onEnded) {
   stopAudio();
-  playLocal("/audio/ding.wav", 0.5);
+  playLocal("/audio/ding.wav", 0.5, onEnded);
+}
+
+// 考试模式读对后的夸奖：优先家长录音，没有则用同声传译「Great!」，失败静默（文字 great 仍会显示）
+function playPraise() {
+  const custom = praise.getPraisePath();
+  if (custom) {
+    stopAudio();
+    playLocal(custom, 1);
+    return;
+  }
+  const text = "Great!";
+  const generation = playGeneration;
+  fetchSpeech(text)
+    .then((src) => {
+      if (generation !== playGeneration) return;
+      playSpeech(text, src, generation);
+    })
+    .catch(() => {});
 }
 
 module.exports = {
@@ -177,4 +196,5 @@ module.exports = {
   playWord,
   playOpenWithDing,
   playTapCue,
+  playPraise,
 };

@@ -23,7 +23,7 @@
           class="btn speak big-btn {{speaking ? 'recording' : ''}}"
           bindtap="onSpeakTap"
         >
-          {{speaking ? '说完了' : '按一下开始说'}}
+          {{speaking ? '说完了' : (speakPhase === 'retry' ? '再试一次' : '按一下开始说')}}
         </button>
       </view>
       <view class="actions secondary">

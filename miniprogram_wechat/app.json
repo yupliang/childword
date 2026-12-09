@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/home/home",
-    "pages/colors/colors"
+    "pages/colors/colors",
+    "pages/praise/praise"
   ],
   "subPackages": [
     {
@@ -59,7 +60,7 @@
   },
   "permission": {
     "scope.record": {
-      "desc": "用于单词跟读练习"
+      "desc": "用于单词跟读练习和夸奖录音"
     }
   },
   "style": "v2",

@@ -127,6 +127,7 @@ function authorizeRecord() {
 function startSpeak(options) {
   const expectedEn = options && options.expectedEn;
   if (!expectedEn) return Promise.resolve(false);
+  const durationMs = (options && options.durationMs) || RECORD_MS;
 
   stopSpeak(true);
 
@@ -155,7 +156,7 @@ function startSpeak(options) {
     activeSession = session;
 
     try {
-      mgr.start({ duration: RECORD_MS, lang: LANG });
+      mgr.start({ duration: durationMs, lang: LANG });
     } catch (e) {
       softUnavailable("跟读暂时不可用");
       activeSession = null;
@@ -168,7 +169,7 @@ function startSpeak(options) {
           mgr.stop();
         } catch (err) {}
       }
-    }, RECORD_MS + 200);
+    }, durationMs + 200);
 
     return true;
   });

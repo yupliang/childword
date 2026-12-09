@@ -1,6 +1,9 @@
 const audio = require("../../utils/audio.js");
 const speak = require("../../utils/speak.js");
 
+// 考试模式录音时长（学习模式「跟读」仍用 speak.js 的默认 3 秒）
+const TEST_RECORD_MS = 1500;
+
 Component({
   properties: {
     word: {
@@ -19,10 +22,15 @@ Component({
       type: Boolean,
       value: false,
     },
-    // 考试模式：不做学习相关按钮，只保留跟读与听提示
+    // 考试模式：不做学习相关按钮，叮声后自动录音，读对说 great
     testMode: {
       type: Boolean,
       value: false,
+    },
+    // 页面每次要求自动录音时递增
+    listenSeq: {
+      type: Number,
+      value: 0,
     },
   },
 
@@ -34,6 +42,7 @@ Component({
 
   observers: {
     word(next) {
+      this._autoRetries = 0;
       if (!next) {
         speak.stopSpeak(true);
         this.setData({
@@ -42,6 +51,13 @@ Component({
           speakHint: "",
         });
       }
+    },
+
+    listenSeq(seq) {
+      if (!seq || !this.data.testMode || !this.data.word) return;
+      if (this.data.speaking) return;
+      this._autoRetries = 0;
+      this.runListen(true);
     },
   },
 
@@ -81,14 +97,18 @@ Component({
       this.triggerEvent("close");
     },
 
+    // 手动点按钮开始（学习模式的「跟读」，考试模式的「按一下开始说」「再试一次」）
     onSpeakTap() {
-      const word = this.data.word;
-      if (!word) return;
-
       if (this.data.speaking) {
         speak.stopSpeak(false);
         return;
       }
+      this.runListen(false);
+    },
+
+    runListen(auto) {
+      const word = this.data.word;
+      if (!word) return;
 
       this.setData({
         speaking: true,
@@ -99,6 +119,7 @@ Component({
       speak
         .startSpeak({
           expectedEn: word.en,
+          durationMs: this.data.testMode ? TEST_RECORD_MS : undefined,
           onStarted: () => {
             this.setData({
               speaking: true,
@@ -107,7 +128,7 @@ Component({
             });
           },
           onDone: (payload) => {
-            this.handleSpeakDone(payload);
+            this.handleSpeakDone(payload, auto);
           },
         })
         .then((started) => {
@@ -121,7 +142,7 @@ Component({
         });
     },
 
-    handleSpeakDone(payload) {
+    handleSpeakDone(payload, auto) {
       if (!payload || payload.cancelled) {
         this.setData({
           speaking: false,
@@ -141,14 +162,28 @@ Component({
       }
 
       if (payload.ok) {
+        const testMode = this.data.testMode;
         this.setData({
           speaking: false,
           speakPhase: "ok",
-          speakHint: "真棒！",
+          speakHint: testMode ? "great" : "真棒！",
         });
-        if (this.data.testMode && this.data.word) {
+        if (testMode && this.data.word) {
+          audio.playPraise();
           this.triggerEvent("tested", { id: this.data.word.id });
         }
+        return;
+      }
+
+      // 没读对或没声音：自动录音时先自动重录一次
+      if (auto && this.data.testMode && (this._autoRetries || 0) < 1) {
+        this._autoRetries = (this._autoRetries || 0) + 1;
+        this.setData({
+          speaking: false,
+          speakPhase: "retry",
+          speakHint: "没听清，再说一次",
+        });
+        this.runListen(true);
         return;
       }
 

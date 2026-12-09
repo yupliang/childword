@@ -32,6 +32,8 @@ function createScenePage(categoryId, assetBase, options) {
       activeWord: null,
       activeSrc: "",
       learnedOn: false,
+      // 考试模式：叮声结束后递增，词卡据此自动开始录音
+      listenSeq: 0,
     },
 
     onLoad() {
@@ -96,6 +98,7 @@ function createScenePage(categoryId, assetBase, options) {
       if (!mode || mode === this.data.mode) return;
       speak.stopSpeak(true);
       audio.stopAudio();
+      this._listenSeq = (this._listenSeq || 0) + 1;
       this._tested = {};
       this.setData({ mode, activeWord: null, activeSrc: "" });
       this.refreshTiles();
@@ -108,6 +111,7 @@ function createScenePage(categoryId, assetBase, options) {
       speak.stopSpeak(true);
 
       const testMode = this.data.mode === "test";
+      this._listenSeq = (this._listenSeq || 0) + 1;
       this.setData({
         activeWord: Object.assign({}, word, {
           light: !!LIGHT_COLOR_IDS[word.id],
@@ -116,9 +120,13 @@ function createScenePage(categoryId, assetBase, options) {
         learnedOn: testMode ? false : storage.isLearned(id),
       });
 
-      // 考试模式：不领读，只给点击反馈
       if (testMode) {
-        audio.playTapCue();
+        // 考试模式：不领读，叮声结束后自动开始录音
+        const seq = this._listenSeq;
+        audio.playTapCue(() => {
+          if (this._listenSeq !== seq || !this.data.activeWord) return;
+          this.setData({ listenSeq: seq });
+        });
       } else {
         audio.playOpenWithDing(id);
       }
@@ -141,6 +149,7 @@ function createScenePage(categoryId, assetBase, options) {
     onCloseCard() {
       speak.stopSpeak(true);
       audio.stopAudio();
+      this._listenSeq = (this._listenSeq || 0) + 1;
       this.setData({ activeWord: null, activeSrc: "" });
     },
   };

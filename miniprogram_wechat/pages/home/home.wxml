@@ -1,5 +1,6 @@
 <view class="page">
   <view class="brand">
+    <view class="praise-entry" bindtap="onOpenPraise">夸奖录音</view>
     <text class="title">指一指</text>
     <text class="subtitle">看图学英语单词</text>
   </view>

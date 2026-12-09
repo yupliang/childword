@@ -32,6 +32,7 @@
     use-color="{{true}}"
     learned-on="{{learnedOn}}"
     test-mode="{{mode === 'test'}}"
+    listen-seq="{{listenSeq}}"
     bind:togglelearn="onToggleLearn"
     bind:close="onCloseCard"
     bind:tested="onTested"

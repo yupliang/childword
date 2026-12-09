@@ -46,4 +46,8 @@ Page({
     if (!url) return;
     wx.navigateTo({ url });
   },
+
+  onOpenPraise() {
+    wx.navigateTo({ url: "/pages/praise/praise" });
+  },
 });
