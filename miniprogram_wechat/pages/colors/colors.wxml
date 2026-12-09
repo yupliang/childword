@@ -1,9 +1,15 @@
 <view class="page">
   <view class="head">
-    <text class="title">颜色</text>
-    <text class="progress">{{done}} / {{total}}</text>
+    <text class="title">{{title}}</text>
+    <text class="progress">{{mode === 'test' ? '已考过 ' : ''}}{{done}} / {{total}}</text>
   </view>
-  <view class="tip">点色块听单词</view>
+
+  <view class="mode-switch">
+    <view class="mode-btn {{mode === 'learn' ? 'active' : ''}}" data-mode="learn" bindtap="onModeChange">学习</view>
+    <view class="mode-btn {{mode === 'test' ? 'active' : ''}}" data-mode="test" bindtap="onModeChange">考试</view>
+  </view>
+
+  <view class="tip">{{mode === 'test' ? '点色块，看着颜色大声读出来' : '点色块听单词'}}</view>
 
   <view class="grid">
     <block wx:for="{{tiles}}" wx:key="id">
@@ -25,7 +31,9 @@
     word="{{activeWord}}"
     use-color="{{true}}"
     learned-on="{{learnedOn}}"
+    test-mode="{{mode === 'test'}}"
     bind:togglelearn="onToggleLearn"
     bind:close="onCloseCard"
+    bind:tested="onTested"
   />
 </view>

@@ -102,6 +102,11 @@
   background: #d97706;
 }
 
+.btn.speak.big-btn {
+  padding: 28rpx 0;
+  font-size: 36rpx;
+}
+
 .btn.primary {
   background: #1f7a6c;
   color: #fff;

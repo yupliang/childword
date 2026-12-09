@@ -166,8 +166,15 @@ function playOpenWithDing(wordId) {
   });
 }
 
+// 考试模式：只给点击反馈，不播放单词
+function playTapCue() {
+  stopAudio();
+  playLocal("/audio/ding.wav", 0.5);
+}
+
 module.exports = {
   stopAudio,
   playWord,
   playOpenWithDing,
+  playTapCue,
 };

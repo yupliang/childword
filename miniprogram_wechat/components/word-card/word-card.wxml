@@ -17,21 +17,37 @@
 
     <view wx:if="{{speakHint}}" class="speak-hint {{speakPhase}}">{{speakHint}}</view>
 
-    <view class="actions">
-      <button class="btn ghost" bindtap="onReplay" disabled="{{speaking}}">再听一遍</button>
-      <button
-        class="btn speak {{speaking ? 'recording' : ''}}"
-        bindtap="onSpeakTap"
-      >
-        {{speaking ? '说完了' : '跟读'}}
-      </button>
-    </view>
+    <block wx:if="{{testMode}}">
+      <view class="actions">
+        <button
+          class="btn speak big-btn {{speaking ? 'recording' : ''}}"
+          bindtap="onSpeakTap"
+        >
+          {{speaking ? '说完了' : '按一下开始说'}}
+        </button>
+      </view>
+      <view class="actions secondary">
+        <button class="btn ghost" bindtap="onReplay" disabled="{{speaking}}">听提示</button>
+      </view>
+    </block>
 
-    <view class="actions secondary">
-      <button class="btn primary" bindtap="onToggleLearn" disabled="{{speaking}}">
-        {{learnedOn ? '取消学过' : '学过了'}}
-      </button>
-    </view>
+    <block wx:else>
+      <view class="actions">
+        <button class="btn ghost" bindtap="onReplay" disabled="{{speaking}}">再听一遍</button>
+        <button
+          class="btn speak {{speaking ? 'recording' : ''}}"
+          bindtap="onSpeakTap"
+        >
+          {{speaking ? '说完了' : '跟读'}}
+        </button>
+      </view>
+
+      <view class="actions secondary">
+        <button class="btn primary" bindtap="onToggleLearn" disabled="{{speaking}}">
+          {{learnedOn ? '取消学过' : '学过了'}}
+        </button>
+      </view>
+    </block>
 
     <button class="btn close" bindtap="onClose">关闭</button>
   </view>

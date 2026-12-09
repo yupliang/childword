@@ -3,3 +3,30 @@ page {
   color: #1c2a33;
   background: #fff6e8;
 }
+
+/* 学习 / 考试 切换 */
+.mode-switch {
+  display: flex;
+  width: 360rpx;
+  margin-top: 20rpx;
+  padding: 8rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6rpx 16rpx rgba(28, 42, 51, 0.08);
+}
+
+.mode-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #5a6b74;
+}
+
+.mode-btn.active {
+  background: #1f7a6c;
+  color: #fff;
+}

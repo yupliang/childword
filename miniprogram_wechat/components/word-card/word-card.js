@@ -19,6 +19,11 @@ Component({
       type: Boolean,
       value: false,
     },
+    // 考试模式：不做学习相关按钮，只保留跟读与听提示
+    testMode: {
+      type: Boolean,
+      value: false,
+    },
   },
 
   data: {
@@ -48,6 +53,10 @@ Component({
 
   methods: {
     noop() {},
+
+    promptText(word) {
+      return this.data.testMode ? "请大声读出来" : "请说 " + word.en;
+    },
 
     onReplay() {
       if (this.data.speaking || !this.data.word) return;
@@ -84,7 +93,7 @@ Component({
       this.setData({
         speaking: true,
         speakPhase: "recording",
-        speakHint: "请说 " + word.en,
+        speakHint: this.promptText(word),
       });
 
       speak
@@ -94,7 +103,7 @@ Component({
             this.setData({
               speaking: true,
               speakPhase: "recording",
-              speakHint: "请说 " + word.en,
+              speakHint: this.promptText(word),
             });
           },
           onDone: (payload) => {
@@ -137,13 +146,18 @@ Component({
           speakPhase: "ok",
           speakHint: "真棒！",
         });
+        if (this.data.testMode && this.data.word) {
+          this.triggerEvent("tested", { id: this.data.word.id });
+        }
         return;
       }
 
       this.setData({
         speaking: false,
         speakPhase: "retry",
-        speakHint: "再听一遍，再试一次",
+        speakHint: this.data.testMode
+          ? "没听清，再试一次"
+          : "再听一遍，再试一次",
       });
     },
   },

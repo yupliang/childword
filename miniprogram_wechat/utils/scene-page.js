@@ -3,10 +3,25 @@ const storage = require("./storage.js");
 const audio = require("./audio.js");
 const speak = require("./speak.js");
 
-function createScenePage(categoryId, assetBase) {
+// 需要深色字在浅色底上显示的色块
+const LIGHT_COLOR_IDS = {
+  white: true,
+  yellow: true,
+  pink: true,
+  orange_color: true,
+};
+
+/**
+ * @param {string} categoryId
+ * @param {string|null} assetBase 图片目录（色块页传 null）
+ * @param {{ useColor?: boolean }} [options]
+ */
+function createScenePage(categoryId, assetBase, options) {
+  const useColor = !!(options && options.useColor);
+
   return {
     data: {
-      categoryId,
+      mode: "learn",
       title: "",
       doneHint: "",
       words: [],
@@ -25,6 +40,8 @@ function createScenePage(categoryId, assetBase) {
         wx.navigateBack();
         return;
       }
+      // 考试模式本轮已读对的单词（仅内存，切换模式或离开页面即清空）
+      this._tested = {};
       this.setData({
         title: category.title,
         doneHint: category.doneHint,
@@ -45,22 +62,43 @@ function createScenePage(categoryId, assetBase) {
     },
 
     refreshTiles() {
+      const testMode = this.data.mode === "test";
       const learned = storage.loadLearned();
-      const tiles = this.data.words.map((w) => ({
-        id: w.id,
-        en: w.en,
-        zh: w.zh,
-        src: `${assetBase}/${w.id}.png`,
-        learned: learned.indexOf(w.id) !== -1,
-      }));
+      const tested = this._tested || {};
+
+      const tiles = this.data.words.map((w) => {
+        const isDone = testMode
+          ? !!tested[w.id]
+          : learned.indexOf(w.id) !== -1;
+        const tile = { id: w.id, en: w.en, zh: w.zh, learned: isDone };
+        if (useColor) {
+          tile.color = w.color;
+          tile.light = !!LIGHT_COLOR_IDS[w.id];
+        } else {
+          tile.src = `${assetBase}/${w.id}.png`;
+        }
+        return tile;
+      });
+
       const done = tiles.filter((t) => t.learned).length;
       const active = this.data.activeWord;
       this.setData({
         tiles,
         done,
         complete: done === tiles.length,
-        learnedOn: active ? learned.indexOf(active.id) !== -1 : false,
+        learnedOn:
+          active && !testMode ? learned.indexOf(active.id) !== -1 : false,
       });
+    },
+
+    onModeChange(e) {
+      const mode = e.currentTarget.dataset.mode;
+      if (!mode || mode === this.data.mode) return;
+      speak.stopSpeak(true);
+      audio.stopAudio();
+      this._tested = {};
+      this.setData({ mode, activeWord: null, activeSrc: "" });
+      this.refreshTiles();
     },
 
     onTapWord(e) {
@@ -68,12 +106,29 @@ function createScenePage(categoryId, assetBase) {
       const word = this.data.words.find((w) => w.id === id);
       if (!word) return;
       speak.stopSpeak(true);
+
+      const testMode = this.data.mode === "test";
       this.setData({
-        activeWord: word,
-        activeSrc: `${assetBase}/${id}.png`,
-        learnedOn: storage.isLearned(id),
+        activeWord: Object.assign({}, word, {
+          light: !!LIGHT_COLOR_IDS[word.id],
+        }),
+        activeSrc: useColor ? "" : `${assetBase}/${id}.png`,
+        learnedOn: testMode ? false : storage.isLearned(id),
       });
-      audio.playOpenWithDing(id);
+
+      // 考试模式：不领读，只给点击反馈
+      if (testMode) {
+        audio.playTapCue();
+      } else {
+        audio.playOpenWithDing(id);
+      }
+    },
+
+    onTested(e) {
+      const id = e.detail && e.detail.id;
+      if (!id || !this._tested || this._tested[id]) return;
+      this._tested[id] = true;
+      this.refreshTiles();
     },
 
     onToggleLearn() {
