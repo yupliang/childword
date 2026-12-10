@@ -17,6 +17,7 @@ const ROUTES = {
   bedroom: "/packageBedroom/pages/scene/scene",
   kitchen: "/packageKitchen/pages/scene/scene",
   bathroom: "/packageBathroom/pages/scene/scene",
+  myroom: "/packageMyRoom/pages/scene/scene",
 };
 
 Page({

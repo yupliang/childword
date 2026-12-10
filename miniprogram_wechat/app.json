@@ -60,6 +60,10 @@
     {
       "root": "packageBathroom",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageMyRoom",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {
