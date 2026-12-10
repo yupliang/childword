@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "厨房",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

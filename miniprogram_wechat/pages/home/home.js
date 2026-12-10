@@ -13,6 +13,10 @@ const ROUTES = {
   transport: "/packageTransport/pages/scene/scene",
   clothes: "/packageClothes/pages/scene/scene",
   weather: "/packageWeather/pages/scene/scene",
+  living_room: "/packageLivingRoom/pages/scene/scene",
+  bedroom: "/packageBedroom/pages/scene/scene",
+  kitchen: "/packageKitchen/pages/scene/scene",
+  bathroom: "/packageBathroom/pages/scene/scene",
 };
 
 Page({

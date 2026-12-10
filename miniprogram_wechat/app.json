@@ -44,6 +44,22 @@
     {
       "root": "packageWeather",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageLivingRoom",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageBedroom",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageKitchen",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageBathroom",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

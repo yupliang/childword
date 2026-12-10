@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "卧室",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}
