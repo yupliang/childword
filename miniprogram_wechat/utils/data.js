@@ -27,6 +27,7 @@ const categories = [
       { id: "book", en: "book", zh: "书" },
       { id: "pencil", en: "pencil", zh: "铅笔" },
       { id: "bag", en: "bag", zh: "书包" },
+      { id: "pin", en: "pin", zh: "图钉" },
     ],
   },
   {
@@ -250,6 +251,17 @@ const categories = [
       { id: "toybox", en: "toybox", zh: "玩具箱" },
       { id: "tidy", en: "tidy", zh: "整洁" },
       { id: "messy", en: "messy", zh: "凌乱" },
+      { id: "mat", en: "mat", zh: "垫子" },
+    ],
+  },
+  {
+    id: "actions",
+    title: "动作",
+    doneHint: "都学会了",
+    packageRoot: "packageActions",
+    words: [
+      { id: "sit", en: "sit", zh: "坐下" },
+      { id: "shake", en: "shake your body", zh: "摇摇身体" },
     ],
   },
 ];

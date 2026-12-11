@@ -64,6 +64,10 @@
     {
       "root": "packageMyRoom",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageActions",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {
