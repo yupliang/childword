@@ -42,8 +42,6 @@ function createScenePage(categoryId, assetBase, options) {
         wx.navigateBack();
         return;
       }
-      // 考试模式本轮已读对的单词（仅内存，切换模式或离开页面即清空）
-      this._tested = {};
       this.setData({
         title: category.title,
         doneHint: category.doneHint,
@@ -66,11 +64,11 @@ function createScenePage(categoryId, assetBase, options) {
     refreshTiles() {
       const testMode = this.data.mode === "test";
       const learned = storage.loadLearned();
-      const tested = this._tested || {};
+      const tested = testMode ? storage.loadTested() : [];
 
       const tiles = this.data.words.map((w) => {
         const isDone = testMode
-          ? !!tested[w.id]
+          ? tested.indexOf(w.id) !== -1
           : learned.indexOf(w.id) !== -1;
         const tile = { id: w.id, en: w.en, zh: w.zh, learned: isDone };
         if (useColor) {
@@ -99,7 +97,6 @@ function createScenePage(categoryId, assetBase, options) {
       speak.stopSpeak(true);
       audio.stopAudio();
       this._listenSeq = (this._listenSeq || 0) + 1;
-      this._tested = {};
       this.setData({ mode, activeWord: null, activeSrc: "" });
       this.refreshTiles();
     },
@@ -134,9 +131,23 @@ function createScenePage(categoryId, assetBase, options) {
 
     onTested(e) {
       const id = e.detail && e.detail.id;
-      if (!id || !this._tested || this._tested[id]) return;
-      this._tested[id] = true;
+      if (!id) return;
+      if (!storage.markTested(id)) return;
       this.refreshTiles();
+    },
+
+    onResetTest() {
+      if (this.data.mode !== "test" || this.data.done === 0) return;
+      wx.showModal({
+        title: "重新考试",
+        content: "确定要清空当前分类的考试进度吗？",
+        confirmText: "清空",
+        success: (res) => {
+          if (!res.confirm) return;
+          storage.clearTested(this.data.words.map((w) => w.id));
+          this.refreshTiles();
+        },
+      });
     },
 
     onToggleLearn() {

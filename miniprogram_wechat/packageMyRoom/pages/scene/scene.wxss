@@ -84,3 +84,23 @@
   color: #145a50;
   font-weight: 700;
 }
+
+.tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16rpx 0 28rpx;
+}
+
+.tip-row .tip {
+  margin: 0;
+}
+
+.reset-btn {
+  font-size: 26rpx;
+  color: #145a50;
+  background: rgba(216, 240, 235, 0.9);
+  border-radius: 999rpx;
+  padding: 8rpx 22rpx;
+  flex-shrink: 0;
+}

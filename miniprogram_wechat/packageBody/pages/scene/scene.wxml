@@ -9,7 +9,10 @@
     <view class="mode-btn {{mode === 'test' ? 'active' : ''}}" data-mode="test" bindtap="onModeChange">考试</view>
   </view>
 
-  <view class="tip">{{mode === 'test' ? '点图，看着单词大声读出来' : '点图听单词'}}</view>
+  <view class="tip-row">
+    <view class="tip">{{mode === 'test' ? '点图，看着单词大声读出来' : '点图听单词'}}</view>
+    <view wx:if="{{mode === 'test' && done > 0}}" class="reset-btn" bindtap="onResetTest">重新考试</view>
+  </view>
 
   <view class="grid">
     <block wx:for="{{tiles}}" wx:key="id">

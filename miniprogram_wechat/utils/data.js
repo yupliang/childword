@@ -267,6 +267,7 @@ const categories = [
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
+const TESTED_STORAGE_KEY = "zhiyizhi-tested-v1";
 
 function categoryById(id) {
   return categories.find((c) => c.id === id) || null;
@@ -275,5 +276,6 @@ function categoryById(id) {
 module.exports = {
   categories,
   STORAGE_KEY,
+  TESTED_STORAGE_KEY,
   categoryById,
 };
