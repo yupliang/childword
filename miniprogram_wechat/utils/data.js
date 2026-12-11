@@ -248,6 +248,8 @@ const categories = [
       { id: "lamp", en: "lamp", zh: "台灯" },
       { id: "bookcase", en: "bookcase", zh: "书柜" },
       { id: "toybox", en: "toybox", zh: "玩具箱" },
+      { id: "tidy", en: "tidy", zh: "整洁" },
+      { id: "messy", en: "messy", zh: "凌乱" },
     ],
   },
 ];
