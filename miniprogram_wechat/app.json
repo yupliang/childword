@@ -68,6 +68,10 @@
     {
       "root": "packageActions",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageBalls",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

@@ -19,6 +19,7 @@ const ROUTES = {
   bathroom: "/packageBathroom/pages/scene/scene",
   myroom: "/packageMyRoom/pages/scene/scene",
   actions: "/packageActions/pages/scene/scene",
+  balls: "/packageBalls/pages/scene/scene",
 };
 
 Page({

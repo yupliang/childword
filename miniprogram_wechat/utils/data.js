@@ -264,6 +264,20 @@ const categories = [
       { id: "shake", en: "shake your body", zh: "摇摇身体" },
     ],
   },
+  {
+    id: "balls",
+    title: "球类",
+    doneHint: "都学会了",
+    packageRoot: "packageBalls",
+    words: [
+      { id: "badminton", en: "badminton", zh: "羽毛球" },
+      { id: "basketball", en: "basketball", zh: "篮球" },
+      { id: "pingpong", en: "ping-pong", zh: "乒乓球" },
+      { id: "football", en: "football", zh: "足球" },
+      { id: "tennis", en: "tennis", zh: "网球" },
+      { id: "volleyball", en: "volleyball", zh: "排球" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
