@@ -72,6 +72,10 @@
     {
       "root": "packageBalls",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageVegetables",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

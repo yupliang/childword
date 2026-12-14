@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "蔬菜",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

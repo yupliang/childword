@@ -20,6 +20,7 @@ const ROUTES = {
   myroom: "/packageMyRoom/pages/scene/scene",
   actions: "/packageActions/pages/scene/scene",
   balls: "/packageBalls/pages/scene/scene",
+  vegetables: "/packageVegetables/pages/scene/scene",
 };
 
 Page({

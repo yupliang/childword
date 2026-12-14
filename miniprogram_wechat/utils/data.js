@@ -278,6 +278,20 @@ const categories = [
       { id: "volleyball", en: "volleyball", zh: "排球" },
     ],
   },
+  {
+    id: "vegetables",
+    title: "蔬菜",
+    doneHint: "都学会了",
+    packageRoot: "packageVegetables",
+    words: [
+      { id: "broccoli", en: "broccoli", zh: "西兰花" },
+      { id: "carrot", en: "carrot", zh: "胡萝卜" },
+      { id: "tomato", en: "tomato", zh: "西红柿" },
+      { id: "cucumber", en: "cucumber", zh: "黄瓜" },
+      { id: "potato", en: "potato", zh: "土豆" },
+      { id: "corn", en: "corn", zh: "玉米" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
