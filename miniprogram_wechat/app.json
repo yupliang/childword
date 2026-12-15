@@ -76,6 +76,10 @@
     {
       "root": "packageVegetables",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packagePositions",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

@@ -21,6 +21,7 @@ const ROUTES = {
   actions: "/packageActions/pages/scene/scene",
   balls: "/packageBalls/pages/scene/scene",
   vegetables: "/packageVegetables/pages/scene/scene",
+  positions: "/packagePositions/pages/scene/scene",
 };
 
 Page({

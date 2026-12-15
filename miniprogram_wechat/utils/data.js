@@ -292,6 +292,20 @@ const categories = [
       { id: "corn", en: "corn", zh: "玉米" },
     ],
   },
+  {
+    id: "positions",
+    title: "方位",
+    doneHint: "都学会了",
+    packageRoot: "packagePositions",
+    words: [
+      { id: "on", en: "on", zh: "在上面" },
+      { id: "under", en: "under", zh: "在下面" },
+      { id: "in", en: "in", zh: "在里面" },
+      { id: "out", en: "out", zh: "在外面" },
+      { id: "up", en: "up", zh: "向上" },
+      { id: "down", en: "down", zh: "向下" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "zhiyizhi-learned-v1";
