@@ -1,6 +1,6 @@
 const audio = require("./audio.js");
 
-const RECORD_MS = 3000;
+const RECORD_MS = 1400;
 const LANG = "en_US";
 
 let manager = null;

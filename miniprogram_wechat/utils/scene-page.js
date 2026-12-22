@@ -118,14 +118,11 @@ function createScenePage(categoryId, assetBase, options) {
       });
 
       if (testMode) {
-        // 考试模式：不领读，叮声结束后自动开始录音
-        const seq = this._listenSeq;
-        audio.playTapCue(() => {
-          if (this._listenSeq !== seq || !this.data.activeWord) return;
-          this.setData({ listenSeq: seq });
-        });
+        // 考试模式：不领读，直接让卡片自动录音（卡片会先叮一声再录）
+        this.setData({ listenSeq: this._listenSeq });
       } else {
-        audio.playOpenWithDing(id);
+        // 学习模式：只领读；叮声在点「跟读」开始录音时才播
+        audio.playWord(id);
       }
     },
 

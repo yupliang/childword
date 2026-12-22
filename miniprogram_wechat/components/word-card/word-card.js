@@ -1,8 +1,8 @@
 const audio = require("../../utils/audio.js");
 const speak = require("../../utils/speak.js");
 
-// 考试模式录音时长（学习模式「跟读」仍用 speak.js 的默认 3 秒）
-const TEST_RECORD_MS = 1500;
+// 考试模式录音时长（学习模式「跟读」用 speak.js 的默认值，目前同为 1.4 秒）
+const TEST_RECORD_MS = 1400;
 
 Component({
   properties: {
@@ -42,7 +42,11 @@ Component({
 
   observers: {
     word(next) {
-      this._autoRetries = 0;
+      // 换词或关闭时，取消还没播完的提示音（否则叮声结束后会给旧词开录）
+      if (this._cueing) {
+        this.cancelCue();
+        this.setData({ speaking: false, speakPhase: "", speakHint: "" });
+      }
       if (!next) {
         speak.stopSpeak(true);
         this.setData({
@@ -56,13 +60,13 @@ Component({
     listenSeq(seq) {
       if (!seq || !this.data.testMode || !this.data.word) return;
       if (this.data.speaking) return;
-      this._autoRetries = 0;
-      this.runListen(true);
+      this.runListen();
     },
   },
 
   lifetimes: {
     detached() {
+      this.cancelCue();
       speak.stopSpeak(true);
     },
   },
@@ -87,6 +91,7 @@ Component({
     },
 
     onClose() {
+      this.cancelCue();
       speak.stopSpeak(true);
       audio.stopAudio();
       this.setData({
@@ -100,13 +105,27 @@ Component({
     // 手动点按钮开始（学习模式的「跟读」，考试模式的「按一下开始说」「再试一次」）
     onSpeakTap() {
       if (this.data.speaking) {
+        // 提示音还没播完就点「说完了」：直接取消，不开录
+        if (this._cueing) {
+          this.cancelCue();
+          audio.stopAudio();
+          this.setData({ speaking: false, speakPhase: "", speakHint: "" });
+          return;
+        }
         speak.stopSpeak(false);
         return;
       }
       this.runListen(false);
     },
 
-    runListen(auto) {
+    // 取消尚未结束的提示音，使其回调不再开始录音
+    cancelCue() {
+      this._cueToken = (this._cueToken || 0) + 1;
+      this._cueing = false;
+    },
+
+    // 每次开始录音前都先叮一声，叮完再录（避免把叮声录进去）
+    runListen() {
       const word = this.data.word;
       if (!word) return;
 
@@ -116,6 +135,17 @@ Component({
         speakHint: this.promptText(word),
       });
 
+      this.cancelCue();
+      const token = this._cueToken;
+      this._cueing = true;
+      audio.playTapCue(() => {
+        if (token !== this._cueToken) return;
+        this._cueing = false;
+        this.startRecording(word);
+      });
+    },
+
+    startRecording(word) {
       speak
         .startSpeak({
           expectedEn: word.en,
@@ -128,7 +158,7 @@ Component({
             });
           },
           onDone: (payload) => {
-            this.handleSpeakDone(payload, auto);
+            this.handleSpeakDone(payload);
           },
         })
         .then((started) => {
@@ -142,7 +172,7 @@ Component({
         });
     },
 
-    handleSpeakDone(payload, auto) {
+    handleSpeakDone(payload) {
       if (!payload || payload.cancelled) {
         this.setData({
           speaking: false,
@@ -168,25 +198,15 @@ Component({
           speakPhase: "ok",
           speakHint: testMode ? "great" : "真棒！",
         });
+        // 学习、考试模式读对都播夸奖；只有考试模式才记录考试进度
+        audio.playPraise();
         if (testMode && this.data.word) {
-          audio.playPraise();
           this.triggerEvent("tested", { id: this.data.word.id });
         }
         return;
       }
 
-      // 没读对或没声音：自动录音时先自动重录一次
-      if (auto && this.data.testMode && (this._autoRetries || 0) < 1) {
-        this._autoRetries = (this._autoRetries || 0) + 1;
-        this.setData({
-          speaking: false,
-          speakPhase: "retry",
-          speakHint: "没听清，再说一次",
-        });
-        this.runListen(true);
-        return;
-      }
-
+      // 没读对或没声音：等孩子点「再试一次」
       this.setData({
         speaking: false,
         speakPhase: "retry",
