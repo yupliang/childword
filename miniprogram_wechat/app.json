@@ -80,6 +80,42 @@
     {
       "root": "packagePositions",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageFarm",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageWild",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageSea",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageInsects",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageShapes",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageNumbers",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageToys",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageNature",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageFeelings",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

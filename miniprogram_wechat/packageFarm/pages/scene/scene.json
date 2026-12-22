@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "农场动物",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

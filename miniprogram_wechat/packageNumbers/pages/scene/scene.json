@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "数字",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

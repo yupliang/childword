@@ -2,6 +2,15 @@ const { categories } = require("../../utils/data.js");
 const storage = require("../../utils/storage.js");
 
 const ROUTES = {
+  feelings: "/packageFeelings/pages/scene/scene",
+  nature: "/packageNature/pages/scene/scene",
+  toys: "/packageToys/pages/scene/scene",
+  numbers: "/packageNumbers/pages/scene/scene",
+  shapes: "/packageShapes/pages/scene/scene",
+  insects: "/packageInsects/pages/scene/scene",
+  sea: "/packageSea/pages/scene/scene",
+  wild: "/packageWild/pages/scene/scene",
+  farm: "/packageFarm/pages/scene/scene",
   body: "/packageBody/pages/scene/scene",
   classroom: "/packageClassroom/pages/scene/scene",
   colors: "/pages/colors/colors",

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "昆虫",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

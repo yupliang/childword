@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "形状",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}
