@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="head">
+    <text class="title">设置</text>
+  </view>
+
+  <view class="panel">
+    <view class="row">
+      <text class="label">跟读判定时间</text>
+      <text class="value">{{seconds}} 秒</text>
+    </view>
+    <slider
+      min="{{min}}"
+      max="{{max}}"
+      step="{{step}}"
+      value="{{tenths}}"
+      activeColor="#1f7a6c"
+      block-size="28"
+      bindchanging="onSliding"
+      bindchange="onSlideEnd"
+    />
+    <view class="range">
+      <text>快</text>
+      <text>慢</text>
+    </view>
+    <view class="hint">
+      孩子点开始说话后，录满这个时间就自动判定对错。孩子说话慢或单词长，可以调大一点；想更快出结果，可以调小一点。学习和考试共用。
+    </view>
+    <view class="reset" bindtap="onReset">恢复默认（{{defaultSeconds}} 秒）</view>
+  </view>
+</view>

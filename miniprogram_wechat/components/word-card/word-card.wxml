@@ -52,3 +52,12 @@
     <button class="btn close" bindtap="onClose">关闭</button>
   </view>
 </view>
+
+<view wx:if="{{flower}}" class="flower-mask" bindtap="onCloseFlower">
+  <view class="flower-box" catchtap="noop">
+    <text class="flower-big">🌺</text>
+    <text class="flower-title">获得一朵小红花！</text>
+    <text class="flower-sub">这一类都考过啦，真棒！</text>
+    <button class="btn primary flower-btn" bindtap="onCloseFlower">收下小红花</button>
+  </view>
+</view>

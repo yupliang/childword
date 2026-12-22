@@ -1,6 +1,6 @@
 <view class="page">
   <view class="head">
-    <text class="title">{{title}}</text>
+    <text class="title">{{title}}{{hasFlower ? " 🌺" : ""}}</text>
     <text class="progress">{{mode === 'test' ? '已考过 ' : ''}}{{done}} / {{total}}</text>
   </view>
 
@@ -36,8 +36,11 @@
     learned-on="{{learnedOn}}"
     test-mode="{{mode === 'test'}}"
     listen-seq="{{listenSeq}}"
+    flower="{{showFlower}}"
     bind:togglelearn="onToggleLearn"
     bind:close="onCloseCard"
     bind:tested="onTested"
+    bind:praised="onPraised"
+    bind:closeflower="onCloseFlower"
   />
 </view>

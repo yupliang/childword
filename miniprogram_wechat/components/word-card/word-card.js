@@ -1,9 +1,6 @@
 const audio = require("../../utils/audio.js");
 const speak = require("../../utils/speak.js");
 
-// 考试模式录音时长（学习模式「跟读」用 speak.js 的默认值，目前同为 1.4 秒）
-const TEST_RECORD_MS = 1400;
-
 Component({
   properties: {
     word: {
@@ -24,6 +21,11 @@ Component({
     },
     // 考试模式：不做学习相关按钮，叮声后自动录音，读对说 great
     testMode: {
+      type: Boolean,
+      value: false,
+    },
+    // 小红花庆祝画面（全部考过时由页面打开）
+    flower: {
       type: Boolean,
       value: false,
     },
@@ -90,6 +92,10 @@ Component({
       this.triggerEvent("togglelearn");
     },
 
+    onCloseFlower() {
+      this.triggerEvent("closeflower");
+    },
+
     onClose() {
       this.cancelCue();
       speak.stopSpeak(true);
@@ -149,7 +155,6 @@ Component({
       speak
         .startSpeak({
           expectedEn: word.en,
-          durationMs: this.data.testMode ? TEST_RECORD_MS : undefined,
           onStarted: () => {
             this.setData({
               speaking: true,
@@ -199,9 +204,13 @@ Component({
           speakHint: testMode ? "great" : "真棒！",
         });
         // 学习、考试模式读对都播夸奖；只有考试模式才记录考试进度
-        audio.playPraise();
-        if (testMode && this.data.word) {
-          this.triggerEvent("tested", { id: this.data.word.id });
+        const wordId = this.data.word && this.data.word.id;
+        // 夸奖播完（或出错）后再通知页面，用于等夸奖结束再弹小红花
+        audio.playPraise(() => {
+          if (testMode && wordId) this.triggerEvent("praised", { id: wordId });
+        });
+        if (testMode && wordId) {
+          this.triggerEvent("tested", { id: wordId });
         }
         return;
       }

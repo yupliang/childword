@@ -1,6 +1,6 @@
 const audio = require("./audio.js");
+const settings = require("./settings.js");
 
-const RECORD_MS = 1400;
 const LANG = "en_US";
 
 let manager = null;
@@ -127,7 +127,7 @@ function authorizeRecord() {
 function startSpeak(options) {
   const expectedEn = options && options.expectedEn;
   if (!expectedEn) return Promise.resolve(false);
-  const durationMs = (options && options.durationMs) || RECORD_MS;
+  const durationMs = (options && options.durationMs) || settings.getRecordMs();
 
   stopSpeak(true);
 
@@ -204,7 +204,6 @@ function isSpeaking() {
 }
 
 module.exports = {
-  RECORD_MS,
   matchesExpected,
   normalizeResult,
   startSpeak,

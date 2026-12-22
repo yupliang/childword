@@ -36,6 +36,7 @@ const ROUTES = {
 Page({
   data: {
     categories: [],
+    flowerCount: 0,
   },
 
   onShow() {
@@ -43,6 +44,8 @@ Page({
   },
 
   refresh() {
+    // 升级前就已考完的分类，在这里补发小红花
+    const flowers = storage.syncFlowers(categories);
     const list = categories.map((cat) => {
       const progress = storage.progressFor(cat.words);
       return {
@@ -53,9 +56,10 @@ Page({
         done: progress.done,
         total: progress.total,
         complete: progress.complete,
+        flower: flowers.indexOf(cat.id) !== -1,
       };
     });
-    this.setData({ categories: list });
+    this.setData({ categories: list, flowerCount: flowers.length });
   },
 
   onOpen(e) {
@@ -63,6 +67,10 @@ Page({
     const url = ROUTES[id];
     if (!url) return;
     wx.navigateTo({ url });
+  },
+
+  onOpenSettings() {
+    wx.navigateTo({ url: "/pages/settings/settings" });
   },
 
   onOpenPraise() {

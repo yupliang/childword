@@ -1,0 +1,65 @@
+.page {
+  min-height: 100vh;
+  padding: 48rpx 32rpx 64rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e8f7f3 0%, #fff6e8 100%);
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1c2a33;
+}
+
+.panel {
+  background: rgba(255, 250, 243, 0.95);
+  border-radius: 28rpx;
+  padding: 32rpx 28rpx 36rpx;
+  box-shadow: 0 12rpx 28rpx rgba(28, 42, 51, 0.1);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1c2a33;
+}
+
+.value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #145a50;
+}
+
+.range {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8rpx;
+  font-size: 24rpx;
+  color: #8a99a1;
+}
+
+.hint {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #5a6b74;
+}
+
+.reset {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #145a50;
+}

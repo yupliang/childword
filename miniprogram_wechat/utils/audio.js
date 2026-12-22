@@ -125,7 +125,7 @@ function playLocal(src, volume, onEnded) {
 }
 
 // 合成得到的远程临时链接
-function playSpeech(text, src, generation) {
+function playSpeech(text, src, generation, onEnded) {
   const audio = wx.createInnerAudioContext();
   audio.src = src;
   audio.volume = 1;
@@ -133,6 +133,7 @@ function playSpeech(text, src, generation) {
   audio.onEnded(() => {
     if (currentAudio === audio) currentAudio = null;
     audio.destroy();
+    if (onEnded) onEnded();
   });
   audio.onError(() => {
     if (currentAudio === audio) currentAudio = null;
@@ -140,6 +141,7 @@ function playSpeech(text, src, generation) {
     // 链接可能已失效，丢弃缓存，下次重新合成
     delete speechCache[text];
     if (generation === playGeneration) showSpeakError();
+    if (onEnded) onEnded();
   });
   audio.play();
 }
@@ -195,12 +197,13 @@ function playTapCue(onEnded) {
   playLocal("/audio/ding.wav", 0.5, onEnded);
 }
 
-// 考试模式读对后的夸奖：优先家长录音，没有则用同声传译「Great!」，失败静默（文字 great 仍会显示）
-function playPraise() {
+// 读对后的夸奖：优先家长录音，没有则用同声传译「Great!」，失败静默（文字 great 仍会显示）
+// onEnded：播完或播放出错时回调；被 stopAudio 主动打断时不回调
+function playPraise(onEnded) {
   const custom = praise.getPraisePath();
   if (custom) {
     stopAudio();
-    playLocal(custom, 1);
+    playLocal(custom, 1, onEnded);
     return;
   }
   const text = "Great!";
@@ -208,9 +211,11 @@ function playPraise() {
   fetchSpeech(text)
     .then((src) => {
       if (generation !== playGeneration) return;
-      playSpeech(text, src, generation);
+      playSpeech(text, src, generation, onEnded);
     })
-    .catch(() => {});
+    .catch(() => {
+      if (generation === playGeneration && onEnded) onEnded();
+    });
 }
 
 module.exports = {

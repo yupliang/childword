@@ -2,7 +2,8 @@
   "pages": [
     "pages/home/home",
     "pages/colors/colors",
-    "pages/praise/praise"
+    "pages/praise/praise",
+    "pages/settings/settings"
   ],
   "subPackages": [
     {
