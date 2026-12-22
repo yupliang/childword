@@ -61,6 +61,9 @@ const categories = [
       { id: "fish", en: "fish", zh: "鱼" },
       { id: "rabbit", en: "rabbit", zh: "兔子" },
       { id: "duck", en: "duck", zh: "鸭子" },
+      { id: "jungle", en: "jungle", zh: "丛林" },
+      { id: "rhino", en: "rhino", zh: "犀牛" },
+      { id: "tiger", en: "tiger", zh: "老虎" },
     ],
   },
   {

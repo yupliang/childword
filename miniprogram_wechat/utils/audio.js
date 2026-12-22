@@ -1,7 +1,8 @@
 const { categories } = require("./data.js");
 const praise = require("./praise.js");
 
-// 单词发音：微信同声传译实时合成（不再打包 m4a）
+// 单词发音：预先合成好的真人感女声（Jenny），随各场景分包一起打包，离线可用。
+// 同声传译实时合成只保留给「Great!」默认夸奖，以及本地文件缺失时的兜底。
 const TTS_LANG = "en_US";
 // 合成链接约 3 小时有效，提前 10 分钟视为过期，避免播放时正好失效
 const CACHE_MARGIN_MS = 10 * 60 * 1000;
@@ -15,9 +16,17 @@ let plugin = null;
 const wordById = {};
 categories.forEach((cat) => {
   cat.words.forEach((word) => {
-    wordById[word.id] = word;
+    wordById[word.id] = { en: word.en, packageRoot: cat.packageRoot };
   });
 });
+
+// 单词音频随场景分包；颜色词在主包 /audio
+function wordAudioPath(wordId) {
+  const word = wordById[wordId];
+  if (!word) return "";
+  const base = word.packageRoot ? `/${word.packageRoot}/audio` : "/audio";
+  return `${base}/${wordId}.m4a`;
+}
 
 // text -> { src, expireAt }，同一个词在有效期内复用，防连点触发限流 (-40001)
 const speechCache = {};
@@ -146,24 +155,37 @@ function speakText(text, generation) {
     });
 }
 
-function playWord(wordId) {
+// 播放包内单词音频；文件缺失或解码失败时退回同声传译，保证新增词不会无声
+function speakWord(wordId, generation) {
   const word = wordById[wordId];
-  stopAudio();
   if (!word) return;
-  speakText(word.en, playGeneration);
+  const audio = wx.createInnerAudioContext();
+  audio.src = wordAudioPath(wordId);
+  audio.volume = 1;
+  currentAudio = audio;
+  audio.onEnded(() => {
+    if (currentAudio === audio) currentAudio = null;
+    audio.destroy();
+  });
+  audio.onError(() => {
+    if (currentAudio === audio) currentAudio = null;
+    audio.destroy();
+    if (generation === playGeneration) speakText(word.en, generation);
+  });
+  audio.play();
+}
+
+function playWord(wordId) {
+  stopAudio();
+  speakWord(wordId, playGeneration);
 }
 
 function playOpenWithDing(wordId) {
-  const word = wordById[wordId];
   stopAudio();
   const generation = playGeneration;
-  if (word) {
-    // 叮声期间并行预取，叮完基本就能直接播
-    fetchSpeech(word.en).catch(() => {});
-  }
   playLocal("/audio/ding.wav", 0.5, () => {
     if (generation !== playGeneration) return;
-    if (word) speakText(word.en, generation);
+    speakWord(wordId, generation);
   });
 }
 
