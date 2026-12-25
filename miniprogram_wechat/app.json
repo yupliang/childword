@@ -117,6 +117,14 @@
     {
       "root": "packageFeelings",
       "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageBirds",
+      "pages": ["pages/scene/scene"]
+    },
+    {
+      "root": "packageFantasy",
+      "pages": ["pages/scene/scene"]
     }
   ],
   "window": {

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "童话",
+  "usingComponents": {
+    "word-card": "/components/word-card/word-card"
+  }
+}

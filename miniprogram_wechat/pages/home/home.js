@@ -2,6 +2,8 @@ const { categories } = require("../../utils/data.js");
 const storage = require("../../utils/storage.js");
 
 const ROUTES = {
+  fantasy: "/packageFantasy/pages/scene/scene",
+  birds: "/packageBirds/pages/scene/scene",
   feelings: "/packageFeelings/pages/scene/scene",
   nature: "/packageNature/pages/scene/scene",
   toys: "/packageToys/pages/scene/scene",
