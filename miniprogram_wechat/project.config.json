@@ -27,7 +27,9 @@
     "compileWorklet": false,
     "disableUseStrict": false,
     "minifyWXML": true,
-    "useCompilerPlugins": false
+    "useCompilerPlugins": false,
+    "ignoreDevUnusedFiles": false,
+    "ignoreUploadUnusedFiles": false
   },
   "condition": {},
   "editorSetting": {
